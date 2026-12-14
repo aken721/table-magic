@@ -131,19 +131,47 @@
 - **Skills插件化扩展架构**：通过标准 ISkill 接口加载第三方扩展，覆盖工作簿、工作表、单元格、区域、格式、图表、数据透视表、财务分析等24种内置技能
 - 对话即操作：用自然语言描述需求，AI自动完成Excel操作
 
-#### 🔌 通用型 Skill（v2.5.1新增）
+#### 🔌 通用型 Skill（跨平台 MCP Server）
 
-将插件的 111 个 Excel 操作工具封装为**通用型 MCP Skill**，可在 openclaw、hermes、workbuddy、qclaw、trae work 等**独立 Agent** 中安装调用，无需安装 Excel。
+将插件的 111 个 Excel 操作工具封装为**通用型 MCP Server**，完全脱离 Excel/VSTO 运行时，可在 openclaw、hermes、workbuddy、qclaw、trae work 等**独立 Agent** 中通过标准 MCP 协议安装调用。
 
-- **协议**：MCP (Model Context Protocol) 2024-11-05，stdio 传输
-- **引擎**：ClosedXML（无需安装 Excel）
-- **功能**：工作簿/工作表/单元格/区域/格式/图表/分析/数据库/API/邮件/文件/二维码/发票/正则/目录/定时/PDF 等 111 个工具
-- **性能**：MCP 模式下单进程持久运行，10次建表仅 4ms；复合工具一次调用完成多步操作
+- **协议标准**：MCP (Model Context Protocol) 2024-11-05，基于 stdio 传输，兼容主流 Agent 客户端
+- **自适应跨平台**：单一 npm 包通过平台感知的 `optionalDependencies` 自动识别运行环境并拉取对应架构的原生二进制，无需用户手动选择或配置，覆盖 Windows（x64 / ARM64）、Linux（x64）与 macOS（Intel / Apple Silicon）
+- **原生 Excel 文件处理引擎**：基于 ClosedXML 实现纯托管读写，无需安装 Microsoft Excel 或 WPS，可在 Linux / macOS 原生环境直接创建、读取、编辑 `.xlsx` 工作簿，支持单元格、区域、格式、公式、图表、数据透视等操作
+- **功能覆盖**：工作簿/工作表/单元格/区域/格式/图表/分析/数据库/API/邮件/文件/二维码/发票/正则/目录/定时/PDF 等 111 个工具
+- **性能表现**：MCP 模式下单进程持久驻留，10 次建表仅约 4ms；复合工具一次调用即可完成多步操作
+- **分发方式**：通过 npm 组织包 `@neowotech/tablemagic` 发布，`npx` 免安装调用，版本升级无需手动干预
 
 **安装方式**：
 
-1. **下载预编译安装包**（推荐）：下载 `table-magic-skill.zip`，解压到 Agent 的技能安装目录即可，Agent 会自动通过 `skill.md` 和 `mcp-config.json` 发现并注册本技能；或者将 `table-magic-skill.zip` 拖入 Agent 对话框，并发出安装本技能的指令后，Agent 自动安装并注册本技能
-2. **从源码构建**：`git clone` 本仓库，运行 `pack-skill.ps1` 脚本自动构建并生成 `table-magic-skill.zip`，然后采用“1.”中所述方法安装技能
+1. **npm 安装**（推荐，跨平台自适应）：
+
+   ```bash
+   # 免安装直接运行，MCP 客户端会自动拉起并根据当前系统架构下载对应二进制
+   npx -y @neowotech/tablemagic mcp
+
+   # 或全局安装
+   npm install -g @neowotech/tablemagic
+   ```
+
+   Agent 的 MCP 配置：
+
+   ```json
+   {
+     "mcpServers": {
+       "tablemagic": {
+         "command": "npx",
+         "args": ["-y", "@neowotech/tablemagic", "mcp"]
+       }
+     }
+   }
+   ```
+
+   国内网络可先设置镜像以加速下载：`npm config set registry https://registry.npmmirror.com`
+
+2. **离线 ZIP 安装**（备用）：下载 `table-magic-skill.zip`，解压到 Agent 的技能安装目录，Agent 会自动通过 `skill.md` 和 `mcp-config.json` 发现并注册本技能；也可将 zip 拖入 Agent 对话框并发出安装指令
+
+3. **从源码构建**：`git clone` 本仓库，运行 `pack-skill.ps1`（全平台二进制）或 `build-npm-binaries.ps1` 构建
 
 详见 [TableMagic.Cli/README.md](./TableMagic.Cli/README.md)
 
