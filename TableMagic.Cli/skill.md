@@ -2,8 +2,8 @@
 
 ## 元数据
 
-- **名称**: tablemagic
-- **版本**: 2.5.2.1
+- **名称**: @neowotech/tablemagic
+- **版本**: 2.5.3
 - **描述**: Excel 操作技能，提供工作簿/工作表/单元格/区域/格式/图表/分析/数据库/API/邮件/文件/二维码/发票/正则/目录/定时/PDF等 111 个工具
 - **协议**: MCP (Model Context Protocol) 2024-11-05
 - **传输**: stdio
@@ -12,7 +12,47 @@
 
 ## 安装
 
-### 从 ZIP 安装（推荐，无需 .NET SDK）
+### 从 npm 安装（推荐）
+
+本技能通过 npm 分发，二进制会**根据用户环境自动下载对应平台版本**，无需手动选择：
+
+| 操作系统 | 架构 | 自动安装的二进制包 |
+|---|---|---|
+| Windows | x64 | `@neowotech/tablemagic-win32-x64` |
+| Windows | ARM64 | `@neowotech/tablemagic-win32-arm64` |
+| Linux | x64 | `@neowotech/tablemagic-linux-x64` |
+| macOS | Apple Silicon (arm64) | `@neowotech/tablemagic-darwin-arm64` |
+| macOS | Intel (x64) | `@neowotech/tablemagic-darwin-x64` |
+
+```bash
+# 方式 1：免安装直接运行（MCP 客户端会自动拉起）
+npx -y @neowotech/tablemagic mcp
+
+# 方式 2：全局安装后使用
+npm install -g @neowotech/tablemagic
+tablemagic mcp
+```
+
+Agent 的 MCP 配置（推荐用 npx，升级无需手动更新）：
+
+```json
+{
+  "mcpServers": {
+    "tablemagic": {
+      "command": "npx",
+      "args": ["-y", "@neowotech/tablemagic", "mcp"]
+    }
+  }
+}
+```
+
+国内网络可先设置镜像以加速下载：
+
+```bash
+npm config set registry https://registry.npmmirror.com
+```
+
+### 从 ZIP 安装（离线备用，无需 .NET SDK）
 
 1. 将 `table-magic-skill.zip` 解压到任意目录（称为**技能安装目录**）
 2. 确认安装目录中包含 `tablemagic.exe`
@@ -20,6 +60,7 @@
 
 ### 前置条件
 
+- npm 方式：需要 Node.js 14 及以上（用于执行启动器）
 - ZIP 方式：无需任何前置条件（self-contained，包含 .NET 运行时）
 - 源码/工具方式：需要 .NET 8.0 SDK 或运行时
 

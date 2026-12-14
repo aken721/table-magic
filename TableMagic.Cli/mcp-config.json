@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "tablemagic": {
-      "command": "./tablemagic.exe",
-      "args": ["mcp"]
+      "command": "npx",
+      "args": ["-y", "@neowotech/tablemagic", "mcp"]
     }
   }
 }

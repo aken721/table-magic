@@ -1,0 +1,21 @@
+﻿{
+    "name":  "@neowotech/tablemagic-linux-x64",
+    "version":  "2.5.3",
+    "description":  "TableMagic CLI binary for linux-x64",
+    "os":  [
+               "linux"
+           ],
+    "cpu":  [
+                "x64"
+            ],
+    "main":  "tablemagic",
+    "files":  [
+                  "tablemagic"
+              ],
+    "license":  "MIT",
+    "author":  "NeowoTech",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/aken721/table-magic.git"
+                   }
+}

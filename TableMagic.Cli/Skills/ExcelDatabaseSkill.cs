@@ -173,12 +173,16 @@ public class ExcelDatabaseSkill : ISkill
             if (dbType == "postgresql")
                 connStr = BuildPostgreSqlConnectionString(args, connStr);
             var tableName = GetStr(args, "tableName");
+            // schema.table 形式：拆分出 schema 与表名，确保同名的表不会跨 schema 混淆
             string pgTableName = tableName != null && tableName.Contains('.') ? tableName.Split('.').Last() : tableName ?? "";
+            string pgSchema = tableName != null && tableName.Contains('.') ? tableName.Split('.')[tableName.Split('.').Length - 2] : string.Empty;
             var query = dbType switch
             {
                 "sqlite" => $"PRAGMA table_info({tableName})",
                 "mysql" => $"DESCRIBE {QuoteTableName(dbType, tableName!)}",
-                "postgresql" => $"SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_name = '{pgTableName?.Replace("'", "''")}' ORDER BY ordinal_position",
+                "postgresql" => string.IsNullOrEmpty(pgSchema)
+                    ? $"SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_name = '{pgTableName.Replace("'", "''")}' ORDER BY ordinal_position"
+                    : $"SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_schema = '{pgSchema.Replace("'", "''")}' AND table_name = '{pgTableName.Replace("'", "''")}' ORDER BY ordinal_position",
                 "sqlserver" => $"SELECT COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, IS_NULLABLE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = '{tableName?.Replace("'", "''")}'",
                 _ => throw new NotSupportedException($"不支持的数据库类型: {dbType}")
             };

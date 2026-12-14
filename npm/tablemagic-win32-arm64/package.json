@@ -1,0 +1,21 @@
+﻿{
+    "name":  "@neowotech/tablemagic-win32-arm64",
+    "version":  "2.5.3",
+    "description":  "TableMagic CLI binary for win32-arm64",
+    "os":  [
+               "win32"
+           ],
+    "cpu":  [
+                "arm64"
+            ],
+    "main":  "tablemagic.exe",
+    "files":  [
+                  "tablemagic.exe"
+              ],
+    "license":  "MIT",
+    "author":  "NeowoTech",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "git+https://github.com/aken721/table-magic.git"
+                   }
+}

@@ -180,7 +180,7 @@
 
 MIT License — 完全免费，可商用，保留版权声明即可。
 
-Copyright (c) 2023 Ken He / 海南纽沃数字科技有限公司
+Copyright © 2023-2026 海南纽沃数字科技有限公司 (Hainan Neowo Digital Technology Co.,LTD)
 
 ---
 

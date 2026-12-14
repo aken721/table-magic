@@ -166,7 +166,7 @@ Every business has unique needs. If the built-in features don't fully cover your
 
 MIT License — Completely free, commercial use allowed, just keep the copyright notice.
 
-Copyright (c) 2023 Ken He / Hainan Nuowo Digital Technology Co., Ltd.
+Copyright © 2023-2026 Hainan Neowo Digital Technology Co.,LTD
 
 ---
 

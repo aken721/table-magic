@@ -7,9 +7,9 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("TableMagic")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Ken")]
+[assembly: AssemblyCompany("Hainan Neowo Digital Technology Co.,LTD")]
 [assembly: AssemblyProduct("TableMagic")]
-[assembly: AssemblyCopyright("Copyright © Ken He")]
+[assembly: AssemblyCopyright("Copyright © 2023-2026 Hainan Neowo Digital Technology Co.,LTD")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -31,6 +31,6 @@ using System.Runtime.InteropServices;
 //可以指定所有这些值，也可以使用“生成号”和“修订号”的默认值，
 // 方法是按如下所示使用“*”: :
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("2.5.2.1")]
-[assembly: AssemblyFileVersion("2.5.2.1")]
+[assembly: AssemblyVersion("2.5.3.0")]
+[assembly: AssemblyFileVersion("2.5.3.0")]
 

@@ -124,18 +124,68 @@ namespace TableMagic
             InitTitlePlaceholders();
             sheetType_select_comboBox.SelectedIndexChanged += sheetType_select_comboBox_SelectedIndexChanged;
             dpGroupBy2_comboBox.SelectedIndexChanged += dpGroupBy2_comboBox_SelectedIndexChanged;
+
+            //按当前字体与 DPI 自适应选项卡宽度（笔记本 125%/150% 缩放下避免文字换行显示不全）
+            AdjustTabItemSize();
+            this.DpiChanged += Form1_DpiChanged;
+        }
+
+        /// <summary>窗口 DPI 变化（如拖到另一块不同缩放的显示器）时，重新计算选项卡宽度</summary>
+        private void Form1_DpiChanged(object sender, DpiChangedEventArgs e)
+        {
+            AdjustTabItemSize();
         }
 
         //重绘选项页布局
         private void tabControl1_DrawItem(object sender, DrawItemEventArgs e)
         {
             //调整选项卡文字方向
-            SolidBrush _Brush = new SolidBrush(Color.Black);//单色画刷
-            RectangleF _TabTextArea = (RectangleF)tabControl1.GetTabRect(e.Index);//绘制区域
-            StringFormat _sf = new StringFormat();//封装文本布局格式信息
-            _sf.LineAlignment = StringAlignment.Center;
-            _sf.Alignment = StringAlignment.Center;
-            e.Graphics.DrawString(tabControl1.Controls[e.Index].Text, SystemInformation.MenuFont, _Brush, _TabTextArea, _sf);
+            using (SolidBrush _Brush = new SolidBrush(Color.Black))//单色画刷
+            using (StringFormat _sf = new StringFormat())//封装文本布局格式信息
+            {
+                RectangleF _TabTextArea = (RectangleF)tabControl1.GetTabRect(e.Index);//绘制区域
+                _sf.LineAlignment = StringAlignment.Center;
+                _sf.Alignment = StringAlignment.Center;
+                // 宽度不足时用省略号收尾，而不是把单个字符折到下一行
+                _sf.Trimming = StringTrimming.EllipsisCharacter;
+                _sf.FormatFlags = StringFormatFlags.NoWrap;
+                // 保持原始字体样式（MenuFont），不要改成控件的 12pt 加粗字体
+                e.Graphics.DrawString(tabControl1.Controls[e.Index].Text, SystemInformation.MenuFont, _Brush, _TabTextArea, _sf);
+            }
+        }
+
+        /// <summary>
+        /// 竖排选项卡（Alignment=Left）的 ItemSize：Width=标签厚度（垂直），Height=标签长度（水平）。
+        /// 文字用 MenuFont 绘制，所以厚度按 MenuFont 在当前 DPI 下的实际高度计算，
+        /// 保证 100%/125%/150%/175%/200% 等任意缩放下文字都能一行完整显示且样式不变。
+        /// </summary>
+        private void AdjustTabItemSize()
+        {
+            if (tabControl1.TabPages.Count == 0) return;
+
+            // 设计基准：96 DPI 下文字高约 16px，标签长度 110px
+            const float baseDpi = 96f;
+            const int baseLength = 110;
+
+            float scale = 1f;
+            float textHeight = 16f;
+            using (Graphics g = tabControl1.CreateGraphics())
+            {
+                scale = g.DpiX / baseDpi;
+                float measured = g.MeasureString("国", SystemInformation.MenuFont).Height;
+                if (measured > 0) textHeight = measured;
+            }
+            if (scale < 1f) scale = 1f;
+
+            // 厚度 = 文字高度 + 上下留白（约 8px），不低于原设计值 40
+            int thickness = (int)Math.Ceiling(textHeight) + 8;
+            if (thickness < 40) thickness = 40;
+
+            // 长度按 DPI 等比放大（与窗体缩放保持一致），不低于原设计值 110
+            int length = (int)Math.Ceiling(baseLength * scale);
+            if (length < baseLength) length = baseLength;
+
+            tabControl1.ItemSize = new System.Drawing.Size(thickness, length);
         }
 
         //选项页初始化

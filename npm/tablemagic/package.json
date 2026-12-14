@@ -1,0 +1,40 @@
+﻿{
+    "name":  "@neowotech/tablemagic",
+    "version":  "2.5.3",
+    "description":  "TableMagic Excel Skill CLI \u0026 MCP Server - Excel operations via MCP protocol",
+    "keywords":  [
+                     "mcp",
+                     "excel",
+                     "skill",
+                     "tablemagic",
+                     "closedxml",
+                     "pdf",
+                     "qr-code"
+                 ],
+    "license":  "MIT",
+    "author":  "NeowoTech",
+    "homepage":  "https://github.com/aken721/table-magic",
+    "repository":  {
+                       "type":  "git",
+                       "url":  "https://github.com/aken721/table-magic.git"
+                   },
+    "bin":  {
+                "tablemagic":  "bin/tablemagic.js"
+            },
+    "files":  [
+                  "bin/tablemagic.js",
+                  "skill.md",
+                  "mcp-config.json",
+                  "README.md"
+              ],
+    "engines":  {
+                    "node":  "\u003e=14"
+                },
+    "optionalDependencies":  {
+                                 "@neowotech/tablemagic-win32-arm64":  "2.5.3",
+                                 "@neowotech/tablemagic-win32-x64":  "2.5.3",
+                                 "@neowotech/tablemagic-linux-x64":  "2.5.3",
+                                 "@neowotech/tablemagic-darwin-arm64":  "2.5.3",
+                                 "@neowotech/tablemagic-darwin-x64":  "2.5.3"
+                             }
+}

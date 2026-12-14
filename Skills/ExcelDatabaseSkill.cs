@@ -206,7 +206,9 @@ namespace TableMagic.Skills
                 if (dbType == "postgresql")
                     connectionString = BuildPostgreSqlConnectionString(arguments, connectionString);
                 var tableName = arguments["tableName"].ToString();
+                // schema.table 形式：拆分出 schema 与表名，确保同名的表不会跨 schema 混淆
                 string pgTableName = tableName.Contains('.') ? tableName.Split('.').Last() : tableName;
+                string pgSchema = tableName.Contains('.') ? tableName.Split('.')[tableName.Split('.').Length - 2] : null;
 
                 try
                 {
@@ -214,7 +216,9 @@ namespace TableMagic.Skills
                     {
                         "sqlserver" => $"SELECT COLUMN_NAME, DATA_TYPE, CHARACTER_MAXIMUM_LENGTH, IS_NULLABLE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = '{tableName.Replace("'", "''")}'",
                         "mysql" => $"DESCRIBE {QuoteTableName(dbType, tableName)}",
-                        "postgresql" => $"SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_name = '{pgTableName.Replace("'", "''")}' ORDER BY ordinal_position",
+                        "postgresql" => string.IsNullOrEmpty(pgSchema)
+                            ? $"SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_name = '{pgTableName.Replace("'", "''")}' ORDER BY ordinal_position"
+                            : $"SELECT column_name, data_type, character_maximum_length, is_nullable FROM information_schema.columns WHERE table_schema = '{pgSchema.Replace("'", "''")}' AND table_name = '{pgTableName.Replace("'", "''")}' ORDER BY ordinal_position",
                         "access" or "sqlite" => $"PRAGMA table_info({tableName})",
                         _ => throw new NotSupportedException($"不支持的数据库类型: {dbType}")
                     };

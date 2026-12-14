@@ -26,7 +26,7 @@ TableMagic 通用型 Skill，可作为 MCP 服务器在 openclaw、hermes、work
 | Word 文档 | 批量生成 Word 文档、预览 | 2 |
 | PDF 导出 | 单表/全簿/批量/区域导出为 PDF（QuestPDF） | 4 |
 
-**共 111 个工具** | **版本 2.5.2.1**
+**共 111 个工具** | **版本 2.5.3**
 
 ## 安装
 

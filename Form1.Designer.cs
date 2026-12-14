@@ -2506,7 +2506,7 @@ namespace TableMagic
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(284, 18);
             this.label4.TabIndex = 2;
-            this.label4.Text = "Copyright © Ken He.  All rights reserved";
+            this.label4.Text = "Copyright © 2023-2026 NeowoTech.  All rights reserved";
             // 
             // version_label
             // 
